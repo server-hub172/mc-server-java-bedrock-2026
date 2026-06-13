@@ -1,15 +1,24 @@
+version: '3.8'
+
 services:
   minecraft:
     image: itzg/minecraft-server:latest
-    container_name: mc-server
+    container_name: mc-geyser-server
     environment:
       - EULA=TRUE
       - TYPE=PAPER
-      - VERSION=1.21
-      - MEMORY=2G
-      - ENABLE_GEYSE= true
+      - VERSION=1.21.3
+      - MEMORY=3G
+      - SERVER_NAME=MineCodespace
+      - MOTD=\u00a7aMinecraft Java + Bedrock on Codespaces!
+      - DIFFICULTY=normal
+      - ENABLE_COMMAND_BLOCK=true
+      - SPAWN_PROTECTION=0
       - GEYSER=true
       - FLOODGATE=true
+      - ONLINE_MODE=TRUE
+      # Add your Minecraft username here as OP
+      - OPS=YOUR_USERNAME_HERE
     ports:
       - "25565:25565"
       - "19132:19132/udp"
@@ -18,3 +27,5 @@ services:
     stdin_open: true
     tty: true
     restart: unless-stopped
+
+# To expose ports in Codespaces, use the Ports tab
